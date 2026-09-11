@@ -40,6 +40,8 @@ Several screens are backed by static or semi-live data rather than hardcoded UI:
 - **`assets/pdf/`** — a campus map PDF
 - **`live-data/calendar.json` and `live-data/website.json`** — data intended to be refreshed from live sources (school calendar and website feeds)
 
+See [Data Files](Data-Files) for the exact structure of each of these.
+
 ## Location & Native Features
 
 - **Campus Map** uses `expo-location` (for the user's position) and `react-native-maps` (for the interactive map itself), configured with location permission strings in `app.config.js`.

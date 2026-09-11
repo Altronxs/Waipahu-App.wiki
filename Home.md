@@ -9,6 +9,7 @@ Welcome to the wiki for **Waipahu-App** — a mobile app built for Waipahu High 
 | [Getting Started](Getting-Started) | Prerequisites, installation, and running the app locally |
 | [Features](Features) | What each screen/tab in the app does |
 | [Project Structure](Project-Structure) | How the codebase is organized |
+| [Data Files](Data-Files) | What's in `assets/json/` and how the schedule/calendar/map data is structured |
 | [Tech Stack](Tech-Stack) | Libraries and tools the app is built on |
 | [Why React Native + Expo](Why-React-Native-Expo) | Why this stack was chosen over native Swift, and the trade-offs involved |
 | [Contributing](Contributing) | How to propose changes and submit PRs |
