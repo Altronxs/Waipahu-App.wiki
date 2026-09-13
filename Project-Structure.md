@@ -1,6 +1,6 @@
 # Project Structure
 
-Waipahu-App uses [Expo Router](https://docs.expo.dev/router/introduction/) for file-based routing, so the folder layout under `app/` directly maps to the app's navigation.
+Waipahu-App uses [Expo Router](https://docs.expo.dev/router/introduction/) for file-based routing, so the folder layout under `app/` maps directly to the app's navigation. No separate router config to keep in sync, the file tree is the router.
 
 ```
 Waipahu-App/
@@ -47,11 +47,11 @@ Waipahu-App/
 
 ## Key Conventions
 
-- **`app/(tabs)/`** — the parenthesized folder name is an Expo Router *route group*; it groups the three tab screens under a shared `_layout.tsx` without adding `(tabs)` to the URL/route path.
-- **`_layout.tsx` files** — define navigation structure (stack, tabs) for their directory. There's one at the app root and one inside `(tabs)`.
-- **Top-level screens outside `(tabs)`** (e.g. `bell.tsx`, `cafe.tsx`, `news.tsx`) are pushed onto the navigation stack from within the tabbed screens rather than appearing as their own tabs.
-- **`globals.css`** feeds NativeWind/Tailwind, so styling is largely utility-class based (`className="..."`) rather than `StyleSheet.create`.
-- **Config as JS, not JSON**: the project uses `app.config.js` instead of a static `app.json`, which allows environment-variable-driven values like the Google Maps API key.
+- **`app/(tabs)/`** — the parenthesized folder name is an Expo Router *route group*. It groups the 3 tab screens under a shared `_layout.tsx` without adding `(tabs)` to the actual URL/route path.
+- **`_layout.tsx` files** — define navigation structure (stack, tabs) for their directory. There's 1 at the app root and 1 inside `(tabs)`.
+- **Top-level screens outside `(tabs)`** like `bell.tsx`, `cafe.tsx`, and `news.tsx` don't get their own tabs. They're pushed onto the navigation stack from within the tabbed screens instead.
+- **`globals.css`** feeds NativeWind/Tailwind, so most of the styling is utility-class based (`className="..."`) rather than `StyleSheet.create`.
+- **Config as JS, not JSON**: the project uses `app.config.js` instead of a static `app.json`. This is what lets values like the Google Maps API key come from an environment variable instead of being hardcoded.
 
 ## Related Pages
 

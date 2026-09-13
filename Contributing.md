@@ -21,17 +21,17 @@ This project welcomes contributions from Waipahu High School students, alumni, a
 
 ## Before You Submit
 
-- Run the linter and fix any issues:
+- Run the linter and fix anything it flags:
   ```bash
   npm run lint
   ```
-- Test your changes on a device or simulator — see [Getting Started](Getting-Started) for setup, keeping in mind that native modules like `react-native-maps` need a development build rather than plain Expo Go.
-- Keep screen files consistent with the existing pattern: one screen per file under `app/`, styled with NativeWind/Tailwind utility classes.
+- Test your changes on a device or simulator. See [Getting Started](Getting-Started) for setup, but keep in mind native modules like `react-native-maps` need a development build, not plain Expo Go.
+- Keep screen files consistent with the existing pattern: 1 screen per file under `app/`, styled with NativeWind/Tailwind utility classes.
 
 ## Where to Add Things
 
 - **New tab screen** → add to `app/(tabs)/` and register it in `app/(tabs)/_layout.tsx`
-- **New stack screen (linked from elsewhere, not a tab)** → add directly under `app/`
+- **New stack screen** (linked from elsewhere, not a tab) → add directly under `app/`
 - **Static data** (schedules, club lists, etc.) → `assets/json/`
 - **Images/icons** → `assets/images/`
 - **Data meant to be refreshed independently of app releases** → `live-data/`
@@ -42,7 +42,7 @@ Use the [Issues tab](https://github.com/Altronxs/Waipahu-App/issues) on GitHub t
 
 ## License
 
-This project is maintained for Waipahu High School. License is TBD — check the repo's `LICENSE` file for the current terms before reusing code elsewhere.
+This project is maintained for Waipahu High School. License is still TBD, so check the repo's `LICENSE` file for the current terms before reusing any code elsewhere.
 
 ## Contact
 

@@ -1,5 +1,7 @@
 # Tech Stack
 
+Here's everything the app is actually built on, broken down by category.
+
 ## Core
 
 | Library | Version | Purpose |
@@ -51,7 +53,7 @@
 | Metro (`metro.config.js`) | JS bundler config |
 | Babel (`babel.config.js`) | Transpilation config |
 
-See `package.json` for exact pinned versions.
+See `package.json` for exact pinned versions, since these get bumped fairly often.
 
 ## Related Pages
 

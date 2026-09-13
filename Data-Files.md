@@ -1,6 +1,6 @@
 # Data Files (`assets/json/`)
 
-Waipahu-App keeps most of its content-driven screens (schedule, calendar, clubs, campus map) out of the UI code and in data files under `assets/json/`, plus two service modules that fetch fresher "live" copies of some of this data over the network at runtime.
+Most of Waipahu-App's content-driven screens (schedule, calendar, clubs, campus map) don't have their data hardcoded into the UI. It all lives in data files under `assets/json/`, plus 2 service modules that fetch fresher "live" copies of some of this data over the network at runtime.
 
 ## `school_schedule.json` — Bell Schedule Definitions
 
@@ -20,11 +20,11 @@ Defines the period times for every schedule *type* the school uses.
 }
 ```
 
-- `schedule` is an **ordered array** of 11 schedule types: Monday, Tuesday, Wednesday, Thursday, Friday, A Assembly, Double-B Assembly, C Assembly, No School, Exam A, Exam B.
-- Each entry's position in the array corresponds to the single-character codes in the `comment` field (`0`–`8`, then `9` and `a` for the two exam schedules).
-- Each `timeSchedule` entry is a period/passing/recess block with a `name`, `start`, and `end` (24-hour `HH:MM`).
+- `schedule` is an ordered array of 11 schedule types: Monday, Tuesday, Wednesday, Thursday, Friday, A Assembly, Double-B Assembly, C Assembly, No School, Exam A, Exam B.
+- Each entry's position in the array lines up with the single-character codes in the `comment` field (`0`-`8`, then `9` and `a` for the 2 exam schedules).
+- Each `timeSchedule` entry is a period, passing, or recess block with a `name`, `start`, and `end` (24-hour `HH:MM`).
 
-This file is consumed by `bell.tsx` (and indirectly by the home screen) to render the bell schedule.
+This file gets consumed by `bell.tsx`, and indirectly by the home screen, to render the bell schedule.
 
 ## `calendar.json` — Weekly Schedule Assignments
 
@@ -41,21 +41,21 @@ Maps each week of the school year to which schedule type applies on each day of 
 }
 ```
 
-- `scheduleID` is a **5-character string**, one character per weekday (Mon–Fri), where each character is a code from the `comment` legend.
-- Example: `"81134"` means Monday = No School (`8`), Tuesday = Tuesday Schedule (`1`), Wednesday = Tuesday Schedule (`1`) *(a substitute schedule day)*, Thursday = Thursday Schedule (`3`), Friday = Friday Schedule (`4`).
+- `scheduleID` is a 5-character string, 1 character per weekday (Mon-Fri), where each character is a code from the `comment` legend.
+- Example: `"81134"` means Monday = No School (`8`), Tuesday = Tuesday Schedule (`1`), Wednesday = Tuesday Schedule (`1`), which is a substitute schedule day, Thursday = Thursday Schedule (`3`), and Friday = Friday Schedule (`4`).
 - `start`/`end` are `M-D-YY` formatted dates marking the week's date range.
 
-Together, `calendar.json` + `school_schedule.json` let the app answer "what does today's bell schedule look like?" without any backend — look up the current week, get that day's code, then look up the matching `timeSchedule`.
+Together, `calendar.json` and `school_schedule.json` let the app answer "what does today's bell schedule look like?" without needing any backend. It just looks up the current week, grabs that day's code, then matches it against the right `timeSchedule`.
 
 ### Live version
 
-`live-data/calendar.json` is a near-duplicate of `assets/json/calendar.json`, intended to be the **source of truth that gets updated independently of app releases**. `assets/json/calendar.json` is the bundled fallback.
+`live-data/calendar.json` is a near-duplicate of `assets/json/calendar.json`, but it's meant to be the source of truth that gets updated independently of app releases. `assets/json/calendar.json` is just the bundled fallback.
 
 `schedule.js`'s `fetchSchoolCalendar()` fetches the live copy from:
 ```
 https://raw.githubusercontent.com/Altronxs/Waipahu-App/refs/heads/main/live-data/calendar.json
 ```
-with a 10-second timeout, falling back to the bundled `assets/json/calendar.json` if the network request fails or times out. This means the calendar can be updated by editing and pushing `live-data/calendar.json` to the repo — **no app store release required**.
+with a 10-second timeout, and falls back to the bundled `assets/json/calendar.json` if the request fails or times out. So the calendar can get updated just by editing and pushing `live-data/calendar.json` to the repo, no app store release needed.
 
 ## `clubData.json` — Clubs & Organizations Directory
 
@@ -76,11 +76,11 @@ A flat list backing the Clubs screen (`clubs.tsx`):
 ```
 
 - `location` is often an empty string when a club doesn't meet in a fixed room.
-- `supervisor` is the advising staff member, often abbreviated as first initial + last name.
+- `supervisor` is the advising staff member, usually abbreviated as first initial plus last name.
 
 ## `mapdata.json` — Campus Map Overlays
 
-Backs the interactive Campus Map (`app/(tabs)/map.tsx`), defining polygon overlays and markers drawn on top of the base map/campus image for `react-native-maps`.
+Backs the interactive Campus Map (`app/(tabs)/map.tsx`). This defines the polygon overlays and markers drawn on top of the base map/campus image for `react-native-maps`.
 
 ```json
 {
@@ -112,17 +112,17 @@ Backs the interactive Campus Map (`app/(tabs)/map.tsx`), defining polygon overla
 }
 ```
 
-- The **first entry** is a special root record (`image`, `layoutNeed: true`) representing the base campus map itself rather than a building.
-- Each subsequent entry represents one campus building/area:
-  - `polygon` — an array of `[latitude, longitude]` pairs outlining the building's footprint (drawn as an overlay shape on the map)
+- The first entry is a special root record (`image`, `layoutNeed: true`) that represents the base campus map itself, not an actual building.
+- Every entry after that represents 1 campus building or area:
+  - `polygon` — an array of `[latitude, longitude]` pairs outlining the building's footprint, drawn as an overlay shape on the map
   - `marker` — a single `[latitude, longitude]` point for the label/pin
   - `markerText` — short label shown on the map (e.g. `"A"`, `"P"`)
-  - `iconNeed` — whether this entry should render a custom icon instead of/alongside the polygon
-  - `layoutNeed` / `firstFloor` — present on buildings with an internal layout (e.g. listing rooms like `P35`–`P37`) the UI can drill into
+  - `iconNeed` — whether this entry should render a custom icon instead of, or alongside, the polygon
+  - `layoutNeed` / `firstFloor` — present on buildings with an internal layout, like ones listing rooms such as `P35`-`P37` that the UI can drill into
 
 ## Service Modules (not static data)
 
-These `.js` files in `assets/json/` aren't data — they're small fetch/parse utilities:
+These `.js` files sitting in `assets/json/` aren't actually data, they're small fetch and parse utilities:
 
 | File | Purpose |
 |---|---|
@@ -132,7 +132,7 @@ These `.js` files in `assets/json/` aren't data — they're small fetch/parse ut
 
 ## `assets/pdf/`
 
-Holds a static campus map PDF, used as a fallback or printable reference alongside the interactive map.
+Holds a static campus map PDF. It works as a fallback or a printable reference alongside the interactive map.
 
 ## Related Pages
 
