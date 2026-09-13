@@ -42,7 +42,7 @@ Use the [Issues tab](https://github.com/Altronxs/Waipahu-App/issues) on GitHub t
 
 ## License
 
-This project is maintained for Waipahu High School. License is still TBD, so check the repo's `LICENSE` file for the current terms before reusing any code elsewhere.
+This project is licensed under the Apache License 2.0. Check the repo's `LICENSE` file for the full terms before reusing any code elsewhere.
 
 ## Contact
 
