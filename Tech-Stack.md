@@ -34,6 +34,7 @@ Here's everything the app is actually built on, broken down by category.
 | `expo-location` | Location access for the map |
 | `react-native-webview` | Embedded web content (e.g. the Staff directory) |
 | `expo-glass-effect`, `expo-symbols` | iOS visual effects/icons |
+| `expo-image` | Optimized image rendering, including native GIF support (used by `MarauderLoadingBadge`) |
 | `@react-native-async-storage/async-storage` | Local persistent storage |
 | `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler` | Animations and gestures |
 

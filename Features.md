@@ -12,7 +12,9 @@ Waipahu-App is organized as a set of screens reachable from a native bottom tab 
 
 Tab navigation itself is configured in `app/(tabs)/_layout.tsx` using Expo Router's `NativeTabs` (`expo-router/unstable-native-tabs`), which gives it a native bottom tab bar look instead of a JS-rendered one.
 
-## Other Screens (`app/`)
+## Feature Screens (`app/(features)/`)
+
+These used to sit flat under `app/`, but they've since moved into their own route group. They're not tabs, they get pushed onto the stack from within the tabbed screens instead.
 
 | Screen | File | Description |
 |---|---|---|
@@ -29,18 +31,36 @@ Tab navigation itself is configured in `app/(tabs)/_layout.tsx` using Expo Route
 | ☎️ Contacts | `contacts.tsx` | School contact directory |
 | 🎯 Vision | `vision.tsx` | School vision/mission info |
 | 🏛️ Legacy | `legacy.tsx` | Social media links for classes, sports teams, and student groups |
+
+Each screen gets its own header title, set in `app/(features)/_layout.tsx` rather than on the screen itself, so titles stay consistent without repeating that config 13 times.
+
+## Settings Screens (`app/(settings)/`)
+
+| Screen | File | Description |
+|---|---|---|
 | 👤 Author | `author.tsx` | Credits/about page |
-| ⚙️ Settings | `settings.tsx` | App settings |
+| ⚙️ Settings | `settings.tsx` | Manual schedule override (pick a specific day type instead of relying on auto-detection) and other app preferences, persisted with `@react-native-async-storage/async-storage` |
+| 📄 License | `license.tsx` | In-app viewer for the project's license |
+
+Like `(features)`, this is its own route group with its own `_layout.tsx` and slide-in transition, separate from the feature screens.
 
 ## Data Sources
 
 A lot of these screens aren't hardcoded UI, they're backed by static or semi-live data instead:
 
-- **`assets/json/`** — bundled data like club listings, campus map data, calendar entries, school schedule, and event data
+- **`assets/json/`** — bundled data like club listings, campus map data, calendar entries, and school schedule
 - **`assets/pdf/`** — a campus map PDF
 - **`live-data/calendar.json` and `live-data/website.json`** — data meant to be refreshed from live sources, namely the school calendar and website feeds
+- **`src/utils/`** — the service modules (`eventServices.js`, `liveServices.js`, `scheduleServices.js`) that fetch and parse the data above
 
 See [Data Files](Data-Files) for the exact structure of each of these.
+
+## Shared Components (`components/`)
+
+A couple of small reusable pieces sit outside `app/` entirely:
+
+- **`FocusGate.tsx`** — delays unmounting its children until a screen actually loses focus, so quick tab switches don't tear down and rebuild things unnecessarily
+- **`MarauderLoadingBadge.tsx`** — the shared loading indicator (animated GIF + "LOADING..." text) used across the data-driven screens
 
 ## Location & Native Features
 

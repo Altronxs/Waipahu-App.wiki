@@ -31,10 +31,15 @@ This project welcomes contributions from Waipahu High School students, alumni, a
 ## Where to Add Things
 
 - **New tab screen** → add to `app/(tabs)/` and register it in `app/(tabs)/_layout.tsx`
-- **New stack screen** (linked from elsewhere, not a tab) → add directly under `app/`
+- **New content screen** (schedule/news/clubs-type, pushed from the tabs) → add to `app/(features)/` and register it in `app/(features)/_layout.tsx`
+- **New settings or about-type screen** → add to `app/(settings)/` and register it in `app/(settings)/_layout.tsx`
+- **Reusable UI component** (used by more than 1 screen) → `components/`
+- **Data-fetching, parsing, or schedule/calendar logic** → `src/utils/`
 - **Static data** (schedules, club lists, etc.) → `assets/json/`
 - **Images/icons** → `assets/images/`
 - **Data meant to be refreshed independently of app releases** → `live-data/`
+
+See [Project Structure](Project-Structure) for why the screens are split into 3 route groups instead of 1 flat list.
 
 ## Reporting Issues
 

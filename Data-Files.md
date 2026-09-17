@@ -1,6 +1,6 @@
 # Data Files (`assets/json/`)
 
-Most of Waipahu-App's content-driven screens (schedule, calendar, clubs, campus map) don't have their data hardcoded into the UI. It all lives in data files under `assets/json/`, plus 2 service modules that fetch fresher "live" copies of some of this data over the network at runtime.
+Most of Waipahu-App's content-driven screens (schedule, calendar, clubs, campus map) don't have their data hardcoded into the UI. The static data itself lives under `assets/json/`, and the service modules that fetch fresher "live" copies of some of it over the network live separately in `src/utils/`.
 
 ## `school_schedule.json` — Bell Schedule Definitions
 
@@ -51,7 +51,7 @@ Together, `calendar.json` and `school_schedule.json` let the app answer "what do
 
 `live-data/calendar.json` is a near-duplicate of `assets/json/calendar.json`, but it's meant to be the source of truth that gets updated independently of app releases. `assets/json/calendar.json` is just the bundled fallback.
 
-`schedule.js`'s `fetchSchoolCalendar()` fetches the live copy from:
+`src/utils/scheduleServices.js`'s `fetchSchoolCalendar()` fetches the live copy from:
 ```
 https://raw.githubusercontent.com/Altronxs/Waipahu-App/refs/heads/main/live-data/calendar.json
 ```
@@ -120,15 +120,17 @@ Backs the interactive Campus Map (`app/(tabs)/map.tsx`). This defines the polygo
   - `iconNeed` — whether this entry should render a custom icon instead of, or alongside, the polygon
   - `layoutNeed` / `firstFloor` — present on buildings with an internal layout, like ones listing rooms such as `P35`-`P37` that the UI can drill into
 
-## Service Modules (not static data)
+## Service Modules (`src/utils/`, not static data)
 
-These `.js` files sitting in `assets/json/` aren't actually data, they're small fetch and parse utilities:
+These used to sit as loose `.js` files inside `assets/json/`, which never quite made sense since they're fetch/parse logic, not data. They've since moved to their own `src/utils/` folder and been renamed to match:
 
-| File | Purpose |
-|---|---|
-| `schedule.js` | `fetchSchoolCalendar()` — fetches live `calendar.json` from GitHub with a 10s timeout, falls back to the bundled copy on failure |
-| `liveServices.js` | `fetchSchoolMenu()` — fetches `live-data/website.json` from GitHub and returns the cafe menu PDF link (`data.website[0].menu`) |
-| `eventService.js` | `parseEventsXML()` — parses an RSS/XML feed string into up to 5 structured event objects (`name`, `month`, `day`, `time`) for the Events/News screens |
+| File | Key exports | Purpose |
+|---|---|---|
+| `scheduleServices.js` (was `schedule.js`) | `fetchSchoolCalendar()`, `findCalendarEntryForDate()`, `getTodaySchedule()`, `calculateCurrentPeriod()` | Fetches the live `calendar.json` from GitHub with a 10s timeout (falling back to the bundled copy on failure), then works out which schedule type applies today and which period is currently active |
+| `liveServices.js` | `fetchSchoolMenu()`, `getSchoolMenu()` | Fetches `live-data/website.json` from GitHub and returns the cafe menu PDF link (`data.website[0].menu`) |
+| `eventServices.js` (was `eventService.js`) | `parseEventsXML()`, `fetchSchoolEvents()`, `getSchoolEvents()`, `loadWebsiteData()` | Parses an RSS/XML feed string into up to 5 structured event objects (`name`, `month`, `day`, `time`), plus the fetch/caching logic around it, for the Events, News, Home, and Settings screens |
+
+`scheduleServices.js` and `eventServices.js` are each imported from multiple screens now (Home, Bell, Settings, Events), which is the main reason they got pulled out of `assets/json/` and into a proper `src/utils/` service layer instead of staying screen-local.
 
 ## `assets/pdf/`
 
