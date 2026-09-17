@@ -6,7 +6,8 @@ This page walks through setting up **Waipahu-App** for local development.
 
 - [Node.js](https://nodejs.org/) (LTS recommended)
 - The [Expo Go](https://expo.dev/go) app on your phone, **or** an iOS/Android simulator
-- This project uses `expo-dev-client` and native modules like `react-native-maps`, so a [development build](https://docs.expo.dev/develop/development-builds/introduction/) is recommended over plain Expo Go. Expo Go alone won't support the native map features.
+- This project uses `expo-dev-client` and native modules like `react-native-maps`, so a [development build](https://docs.expo.dev/develop/development-builds/introduction/) or a production build via EAS is recommended over plain Expo Go. Plain Expo Go alone won't support the native map features.
+- **iOS exception**: there's a non-public build of Expo Go (v57.0.9) on TestFlight that does support these native modules, maps included. If you have access to it, you can use that instead of a dev or production build and everything should work on iOS. This isn't the public Expo Go from the App Store, it's a separate TestFlight build, so most people won't have it.
 
 ## Installation
 
@@ -42,7 +43,7 @@ The Google Maps integration (`react-native-maps`) reads an API key from an envir
 EXPO_PUBLIC_GOOGLE_MAPS_API_KEY
 ```
 
-This gets wired into the Android build through the `react-native-maps` config plugin in `app.config.js`. You'll need your own key from the [Google Cloud Console](https://console.cloud.google.com/), with the Maps SDK enabled, or the map screen just won't work on Android.
+This gets wired into the Android build through the `react-native-maps` config plugin in `app.config.js`. You'll need your own key from the [Google Cloud Console](https://console.cloud.google.com/), with the Maps SDK enabled, or the map screen just won't work on Android. This is Android-specific, iOS doesn't need it, since Apple Maps is used there instead.
 
 ## Linting
 

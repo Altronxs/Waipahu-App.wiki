@@ -2,11 +2,11 @@
 
 ### The map screen doesn't show anything on Android.
 
-You're probably missing a Google Maps API key. Set the `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` environment variable, which gets wired into the Android build through the `react-native-maps` config plugin in `app.config.js`. See [Getting Started](Getting-Started#environment-variables).
+You're probably missing a Google Maps API key. Set the `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` environment variable, which gets wired into the Android build through the `react-native-maps` config plugin in `app.config.js`. This only affects Android, iOS uses Apple Maps and doesn't need a key. See [Getting Started](Getting-Started#environment-variables).
 
 ### Some features don't work in Expo Go.
 
-That's expected. The app uses `expo-dev-client` and native modules like `react-native-maps`, so a [development build](https://docs.expo.dev/develop/development-builds/introduction/) gives you full functionality. Plain Expo Go is more limited. See [Getting Started](Getting-Started#prerequisites).
+That's expected for the public Expo Go app from the App Store or Play Store. The app uses `expo-dev-client` and native modules like `react-native-maps`, so a [development build](https://docs.expo.dev/develop/development-builds/introduction/) or an EAS production build gives you full functionality. There's also a non-public build of Expo Go (v57.0.9) on TestFlight that supports these native modules, so on iOS, if you have access to that build, it works the same as a dev/production build, maps included. See [Getting Started](Getting-Started#prerequisites).
 
 ### What's the difference between `(tabs)`, `(features)`, and `(settings)`?
 
