@@ -98,7 +98,9 @@ Backs the interactive Campus Map (`app/(tabs)/map.tsx`). This defines the polygo
       "polygon": [[21.386..., -157.994...], ...],
       "marker": [21.386..., -157.994...],
       "iconNeed": false,
-      "markerText": "A"
+      "markerText": "A",
+      "fillColor": "#00008050",
+      "strokeColor": "#ae8c52"
     },
     {
       "name": "Portables 35-37",
@@ -106,7 +108,9 @@ Backs the interactive Campus Map (`app/(tabs)/map.tsx`). This defines the polygo
       "marker": [...],
       "markerText": "P",
       "layoutNeed": true,
-      "firstFloor": ["P35", "P36", "P37"]
+      "firstFloor": ["P35", "P36", "P37"],
+      "fillColor": "#00008050",
+      "strokeColor": "#ae8c52"
     }
   ]
 }
@@ -119,6 +123,24 @@ Backs the interactive Campus Map (`app/(tabs)/map.tsx`). This defines the polygo
   - `markerText` — short label shown on the map (e.g. `"A"`, `"P"`)
   - `iconNeed` — whether this entry should render a custom icon instead of, or alongside, the polygon
   - `layoutNeed` / `firstFloor` — present on buildings with an internal layout, like ones listing rooms such as `P35`-`P37` that the UI can drill into
+  - `fillColor` / `strokeColor` — optional per-building colors for the polygon overlay (see [Custom Polygon Colors](#custom-polygon-colors) below)
+
+### Custom Polygon Colors
+
+Each building's overlay color is set in `mapdata.json` instead of being hardcoded in `map.tsx`. Both fields are optional strings passed straight through to the `react-native-maps` `<Polygon>` component:
+
+| Field | Controls | Format |
+|---|---|---|
+| `fillColor` | The inside of the building's polygon | Hex color, with an optional alpha pair at the end (`#RRGGBBAA`) |
+| `strokeColor` | The polygon's outline (drawn at a stroke width of 1) | Hex color (`#RRGGBB`) |
+
+- The alpha pair is what makes the fill see-through. For example, `#00008050` is dark blue (`#000080`) at roughly 31% opacity (`0x50` out of `0xFF`), so the map underneath still shows through.
+- **Default scheme**: most buildings use a dark blue fill (`#00008050`) with a gold outline (`#ae8c52`).
+- **Custom colors**: a building can override the default by setting its own values. For example, 2 entries currently use a red scheme, `"fillColor": "#EA433550"` with `"strokeColor": "#EA4335"`, to stand out from the rest.
+- **Missing fields**: if an entry leaves either field out, that value is `undefined` and `react-native-maps` falls back to its own default for it. The root "Waipahu High Campus Map" record doesn't set colors because it isn't a real building.
+- The `Polygon` rendering lives in `app/(tabs)/map.tsx`, which reads `feature.fillColor` and `feature.strokeColor` for every entry in `mapData`.
+
+To recolor a building, edit its two fields in `assets/json/mapdata.json`, then reload the app. No code change is needed.
 
 ## Service Modules (`src/utils/`, not static data)
 
