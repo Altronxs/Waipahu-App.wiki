@@ -10,7 +10,7 @@ That's expected for the public Expo Go app from the App Store or Play Store. The
 
 ### What's the difference between `(tabs)`, `(features)`, and `(settings)`?
 
-Screens inside `app/(tabs)/` (Home, Students, Campus Map) show up in the native bottom tab bar. `app/(features)/` holds the content screens, like Bell Schedule, Cafe, and News, that get reached by navigating from within those tab screens, pushed onto the navigation stack. `app/(settings)/` holds settings- and about-type screens (Settings, Author, License) using the same push-from-tabs pattern, just kept separate from the content screens. See [Project Structure](Project-Structure).
+Screens inside `app/(tabs)/` (Home, Students, Campus Map) show up in the native bottom tab bar. `app/(features)/` holds the content screens, like Bell Schedule, Cafe, and News, that get reached by navigating from within those tab screens, pushed onto the navigation stack. `app/(settings)/` holds settings- and about-type screens (Settings, FAQ, Author, License) using the same push-from-tabs pattern, just kept separate from the content screens. See [Project Structure](Project-Structure).
 
 ### Where does the calendar/events data come from?
 

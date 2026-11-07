@@ -33,9 +33,9 @@ This project welcomes contributions from Waipahu High School students, alumni, a
 - **New tab screen** → add to `app/(tabs)/` and register it in `app/(tabs)/_layout.tsx`
 - **New content screen** (schedule/news/clubs-type, pushed from the tabs) → add to `app/(features)/` and register it in `app/(features)/_layout.tsx`
 - **New settings or about-type screen** → add to `app/(settings)/` and register it in `app/(settings)/_layout.tsx`
-- **Reusable UI component** (used by more than 1 screen) → `components/`
+- **Reusable UI component** (used by more than 1 screen) → `components/`. Any screen with a `ScrollView` should end with `FooterPage`, and if a screen needs the school banner, use `HeaderPage`, instead of rebuilding either one
 - **Data-fetching, parsing, or schedule/calendar logic** → `src/utils/`
-- **Static data** (schedules, club lists, etc.) → `assets/json/`
+- **Static data** (schedules, club lists, FAQ content, etc.) → `assets/json/`
 - **Images/icons** → `assets/images/`
 - **Data meant to be refreshed independently of app releases** → `live-data/`
 

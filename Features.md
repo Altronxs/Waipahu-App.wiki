@@ -39,6 +39,7 @@ Each screen gets its own header title, set in `app/(features)/_layout.tsx` rathe
 | Screen | File | Description |
 |---|---|---|
 | 👤 Author | `author.tsx` | Credits/about page |
+| ❓ FAQ | `faq.tsx` | In-app answers to common questions, grouped into Schedule, Campus Map, News/Cafe/Campus Life, AI Use, and Help & Feedback. Content comes from `assets/json/qaData.json` |
 | ⚙️ Settings | `settings.tsx` | Manual schedule override (pick a specific day type instead of relying on auto-detection) and other app preferences, persisted with `@react-native-async-storage/async-storage` |
 | 📄 License | `license.tsx` | In-app viewer for the project's license |
 
@@ -48,7 +49,7 @@ Like `(features)`, this is its own route group with its own `_layout.tsx` and sl
 
 A lot of these screens aren't hardcoded UI, they're backed by static or semi-live data instead:
 
-- **`assets/json/`** — bundled data like club listings, campus map data, calendar entries, and school schedule
+- **`assets/json/`** — bundled data like club listings, campus map data, calendar entries, school schedule, and FAQ content
 - **`assets/pdf/`** — a campus map PDF
 - **`live-data/calendar.json` and `live-data/website.json`** — data meant to be refreshed from live sources, namely the school calendar and website feeds
 - **`src/utils/`** — the service modules (`eventServices.js`, `liveServices.js`, `scheduleServices.js`) that fetch and parse the data above
@@ -57,9 +58,11 @@ See [Data Files](Data-Files) for the exact structure of each of these.
 
 ## Shared Components (`components/`)
 
-A couple of small reusable pieces sit outside `app/` entirely:
+A few small reusable pieces sit outside `app/` entirely:
 
 - **`FocusGate.tsx`** — delays unmounting its children until a screen actually loses focus, so quick tab switches don't tear down and rebuild things unnecessarily
+- **`HeaderPage.tsx`** — the top part of the Home screen: the school seal and the "My Voice, My Choice, My Future" slogan on the dark blue banner
+- **`FooterPage.tsx`** — the bottom part of the page: the school name, address and phone/fax, the accreditation line, the school and Department of Education seals, and the "Powered by Students & Alumni" credit. It goes at the bottom of every screen that uses a `ScrollView`, so the school info shows up once the content ends (the Home and FAQ screens are two examples)
 - **`MarauderLoadingBadge.tsx`** — the shared loading indicator (animated GIF + "LOADING..." text) used across the data-driven screens
 
 ## Location & Native Features

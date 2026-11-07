@@ -1,6 +1,6 @@
 # Data Files (`assets/json/`)
 
-Most of Waipahu-App's content-driven screens (schedule, calendar, clubs, campus map) don't have their data hardcoded into the UI. The static data itself lives under `assets/json/`, and the service modules that fetch fresher "live" copies of some of it over the network live separately in `src/utils/`.
+Most of Waipahu-App's content-driven screens (schedule, calendar, clubs, campus map, FAQ) don't have their data hardcoded into the UI. The static data itself lives under `assets/json/`, and the service modules that fetch fresher "live" copies of some of it over the network live separately in `src/utils/`.
 
 ## `school_schedule.json` — Bell Schedule Definitions
 
@@ -141,6 +141,43 @@ Each building's overlay color is set in `mapdata.json` instead of being hardcode
 - The `Polygon` rendering lives in `app/(tabs)/map.tsx`, which reads `feature.fillColor` and `feature.strokeColor` for every entry in `mapData`.
 
 To recolor a building, edit its two fields in `assets/json/mapdata.json`, then reload the app. No code change is needed.
+
+## `qaData.json` — In-App FAQ Content
+
+Backs the FAQ screen (`app/(settings)/faq.tsx`). Like the clubs and map data, the questions and answers live in a JSON file instead of inside the screen, so the content can be edited without touching any UI code.
+
+```json
+{
+  "qaData": [
+    {
+      "id": 1,
+      "category": "Schedule",
+      "question": "Where can I see today's bell schedule?",
+      "answer": "On the Bell Schedule screen. The app checks the school calendar..."
+    },
+    {
+      "id": 2,
+      "question": "How does the app know which schedule to show?",
+      "answer": "The school calendar gives every weekday of the year a schedule type..."
+    },
+    ...
+  ]
+}
+```
+
+- `id` is a number, counting up from `1` in file order.
+- `question` and `answer` are plain strings.
+- `category` is optional. Entries are ordered by group, and `category` is only set on the first entry of each group (like `id` 1 above), not on every entry.
+- There are currently 19 entries across 5 categories: Schedule, Campus Map, "News, Cafe & Campus Life", AI Use, and Help & Feedback.
+- Answers that need a list or a paragraph break use escape sequences inside the string: `\n\t- ` starts a bullet line, and `\n\n` starts a new paragraph. The career academies answer (`id` 13) is an example.
+
+A couple of things to keep in mind when editing it:
+
+- **Cross-references use the question text.** The schedule answer (`id` 4) points readers to the question "How do I report a bug or suggest a feature?" for contact info. If that question gets reworded, update the reference too.
+- **Contact info is repeated.** The Help & Feedback answers (`id` 18 and 19) hold the contact details for the app maintainer and AOIT, and a few other answers tell readers to report issues on GitHub or contact AOIT. Check those when contacts change.
+- **Wording is third-person**, except the AI Use section, which is written in first person.
+
+To add or change a FAQ entry, edit `assets/json/qaData.json`, then reload the app. No code change is needed.
 
 ## Service Modules (`src/utils/`, not static data)
 
