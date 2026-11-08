@@ -16,7 +16,7 @@ Here's everything the app is actually built on, broken down by category.
 | Library | Purpose |
 |---|---|
 | [Expo Router](https://docs.expo.dev/router/introduction/) | File-based routing |
-| `expo-router/unstable-native-tabs` (NativeTabs) | Native bottom tab bar |
+| `expo-router/native-tabs` (NativeTabs) | Native bottom tab bar |
 | `@react-navigation/bottom-tabs`, `@react-navigation/native`, `@react-navigation/elements` | Navigation primitives underlying Expo Router |
 
 ## Styling

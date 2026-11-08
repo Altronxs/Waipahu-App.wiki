@@ -10,7 +10,7 @@ Waipahu-App is organized as a set of screens reachable from a native bottom tab 
 | 🎓 Students | `student.tsx` | Student-facing resources and info hub |
 | 🗺️ Campus Map | `map.tsx` | Interactive map of the WHS campus, built with `react-native-maps` |
 
-Tab navigation itself is configured in `app/(tabs)/_layout.tsx` using Expo Router's `NativeTabs` (`expo-router/unstable-native-tabs`), which gives it a native bottom tab bar look instead of a JS-rendered one.
+Tab navigation itself is configured in `app/(tabs)/_layout.tsx` using Expo Router's `NativeTabs` (`expo-router/native-tabs`), which gives it a native bottom tab bar look instead of a JS-rendered one.
 
 ## Feature Screens (`app/(features)/`)
 
